@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Código da Atração — Bruno Ribeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Facebook Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1498473222072006');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+  <img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1498473222072006&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Facebook Pixel -->
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #e4c06e;
+      --gold-dark: #a07830;
+      --bg: #0d0d0d;
+      --bg-2: #141414;
+      --bg-3: #1a1a1a;
+      --bg-4: #222222;
+      --white: #f5f5f5;
+      --gray: #999;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 480px) { .container { padding: 0 24px; } }
+
+    /* ===== TYPOGRAPHY — mobile first ===== */
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.18;
+      text-transform: none;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    @media (min-width: 480px) {
+      h1 { font-size: 2.4rem; }
+      h2 { font-size: 1.9rem; }
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 3rem; }
+      h2 { font-size: 2.3rem; }
+      h3 { font-size: 1.25rem; }
+    }
+
+    .gold { color: var(--gold); }
+    .underline-gold {
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
+    }
+
+    /* ===== ANNOUNCEMENT BAR ===== */
+    .bar {
+      background: var(--gold);
+      color: #000;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 480px) { .bar { font-size: 0.85rem; } }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 16px 28px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.55);
+      filter: brightness(1.08);
+    }
+
+    .btn:active { transform: translateY(0) scale(0.99); }
+
+    /* Full width on mobile, capped on desktop */
+    .btn-lg {
+      width: 100%;
+      font-size: 1rem;
+      padding: 20px 24px;
+    }
+
+    @media (min-width: 480px) {
+      .btn-lg { font-size: 1.1rem; padding: 20px 40px; }
+    }
+
+    @media (min-width: 640px) {
+      .btn-lg { max-width: 520px; font-size: 1.15rem; padding: 22px 56px; }
+    }
+
+    .btn-pulse { animation: pulse 2.4s ease-in-out infinite; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 24px rgba(201,168,76,0.35); }
+      50%       { box-shadow: 0 8px 40px rgba(201,168,76,0.7); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 52px 0; }
+
+    @media (min-width: 640px) { section { padding: 72px 0; } }
+
+    .section-label {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 480px) { .section-label { font-size: 0.78rem; } }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 640px) { .section-title { margin-bottom: 48px; } }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      background: radial-gradient(ellipse at top, #201800 0%, #110d00 40%, var(--bg) 72%);
+      padding: 60px 0 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) { #hero { padding: 88px 0 76px; } }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Golden horizontal line above hero content */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      background: rgba(201,168,76,0.06);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    @media (min-width: 480px) { .hero-badge { font-size: 0.78rem; margin-bottom: 28px; } }
+
+    #hero h1 {
+      margin-bottom: 20px;
+      animation: fadeDown 0.7s 0.1s ease both;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) { #hero h1 { margin-bottom: 24px; } }
+
+    /* Social proof line — below headline, above description */
+    .hero-social-proof {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 8px 16px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      animation: fadeDown 0.7s 0.15s ease both;
+    }
+
+    @media (min-width: 480px) { .hero-social-proof { font-size: 0.9rem; margin-bottom: 24px; } }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #bbb;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      animation: fadeDown 0.7s 0.2s ease both;
+      line-height: 1.75;
+    }
+
+    @media (min-width: 480px) { .hero-sub { font-size: 1.1rem; } }
+    @media (min-width: 640px) { .hero-sub { font-size: 1.18rem; margin-bottom: 40px; } }
+
+    .hero-cta-wrap {
+      animation: fadeDown 0.7s 0.3s ease both;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .hero-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== PAIN SECTION ===== */
+    #dor {
+      background: var(--bg-2);
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .pain-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    }
+
+    .pain-card {
+      background: var(--bg-3);
+      border: 1px solid #2a2a2a;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 22px 20px;
+      transition: transform 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    @media (min-width: 640px) { .pain-card { padding: 28px 24px; } }
+
+    .pain-card:hover {
+      transform: translateY(-3px);
+      border-left-color: var(--gold-light);
+    }
+
+    .pain-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .pain-card h3 {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    @media (min-width: 640px) { .pain-card h3 { font-size: 1.1rem; } }
+
+    .pain-card p {
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== EXPERT ===== */
+    #especialista { background: var(--bg); }
+
+    .expert-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .expert-wrap {
+        flex-direction: row;
+        gap: 48px;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .expert-photo {
+      flex-shrink: 0;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--bg-4);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(201,168,76,0.2);
+    }
+
+    @media (min-width: 640px) {
+      .expert-photo { width: 180px; height: 180px; font-size: 5rem; }
+    }
+
+    .expert-text { flex: 1; }
+
+    .expert-text .section-label { text-align: center; }
+
+    @media (min-width: 640px) { .expert-text .section-label { text-align: left; } }
+
+    .expert-text h2 { margin-bottom: 14px; }
+
+    .expert-text p {
+      color: #bbb;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) { .expert-text p { font-size: 0.97rem; } }
+
+    .expert-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) { .expert-stats { justify-content: flex-start; gap: 32px; } }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+    }
+
+    @media (min-width: 480px) { .stat-num { font-size: 2rem; } }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== PROTOCOLO ATRAI ===== */
+    #protocolo { background: var(--bg-2); }
+
+    .protocolo-subtitle {
+      text-align: center;
+      font-size: 0.93rem;
+      color: #aaa;
+      max-width: 640px;
+      margin: -24px auto 36px;
+      line-height: 1.75;
+    }
+
+    @media (min-width: 640px) { .protocolo-subtitle { margin-top: -32px; margin-bottom: 48px; font-size: 0.97rem; } }
+
+    .atrai-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 620px) {
+      .atrai-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    }
+
+    .atrai-card {
+      background: var(--bg-3);
+      border: 1px solid #252525;
+      border-left: 3px solid var(--gold-dark);
+      border-radius: 8px;
+      padding: 24px 20px 24px 20px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-left-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    @media (min-width: 640px) { .atrai-card { padding: 28px 24px; } }
+
+    .atrai-card:hover {
+      border-left-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .atrai-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 48px;
+      text-align: center;
+      margin-top: -2px;
+      opacity: 0.9;
+    }
+
+    @media (min-width: 480px) { .atrai-letter { font-size: 3.2rem; width: 52px; } }
+
+    .atrai-content h3 {
+      font-size: 0.98rem;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) { .atrai-content h3 { font-size: 1.05rem; } }
+
+    .atrai-content p {
+      font-size: 0.87rem;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* Card que fica centralizado quando total é ímpar no desktop */
+    @media (min-width: 620px) {
+      .atrai-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 460px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    /* ===== BONUS ===== */
+    #bonus { background: var(--bg); }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 560px) {
+      .bonus-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    }
+
+    .bonus-card {
+      background: linear-gradient(145deg, #1a1500, #1e1a06);
+      border: 1px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) { .bonus-card { padding: 32px 28px; } }
+
+    .bonus-card::before {
+      content: 'BÔNUS';
+      position: absolute;
+      top: 16px;
+      right: -24px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      padding: 4px 36px;
+      transform: rotate(45deg);
+    }
+
+    .bonus-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .bonus-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .bonus-card p {
+      font-size: 0.88rem;
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    .bonus-value {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .bonus-value span {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #depoimentos { background: var(--bg-2); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    }
+
+    @media (min-width: 860px) {
+      .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .testimonial {
+      background: var(--bg-3);
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px 20px;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    @media (min-width: 640px) { .testimonial { padding: 28px 24px; } }
+
+    .testimonial:hover { transform: translateY(-3px); }
+
+    .testimonial::before {
+      content: '\201C';
+      position: absolute;
+      top: 10px;
+      left: 18px;
+      font-size: 3.6rem;
+      color: var(--gold);
+      opacity: 0.25;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-text {
+      color: #ccc;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      padding-top: 20px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-4);
+      border: 2px solid var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .author-meta {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-top: 3px;
+    }
+
+    /* ===== GUARANTEE ===== */
+    #garantia { background: var(--bg); }
+
+    .guarantee-box {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-3);
+      border: 1px solid #2a2a2a;
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 36px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .guarantee-box {
+        flex-direction: row;
+        gap: 40px;
+        text-align: left;
+        padding: 48px 40px;
+      }
+    }
+
+    .guarantee-icon {
+      font-size: 4.5rem;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 16px rgba(201,168,76,0.4));
+    }
+
+    @media (min-width: 640px) { .guarantee-icon { font-size: 5rem; } }
+
+    .guarantee-text h2 { margin-bottom: 14px; }
+
+    .guarantee-text p {
+      color: #bbb;
+      font-size: 0.93rem;
+      line-height: 1.8;
+    }
+
+    /* ===== FINAL CTA ===== */
+    #oferta {
+      background: radial-gradient(ellipse at center, #1e1500 0%, var(--bg) 70%);
+      text-align: center;
+    }
+
+    .offer-box {
+      background: var(--bg-3);
+      border: 1px solid #2a2a2a;
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 36px 20px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 480px) { .offer-box { padding: 48px 36px; } }
+    @media (min-width: 640px) { .offer-box { padding: 56px 48px; } }
+
+    .offer-book-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 480px) { .offer-book-title { font-size: 1.6rem; } }
+
+    .offer-includes {
+      color: var(--gray);
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .offer-includes span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .price-old {
+      font-size: 1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+
+    .price-new {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    @media (min-width: 480px) { .price-new { font-size: 3.4rem; } }
+
+    .price-new sup {
+      font-size: 1.3rem;
+      vertical-align: super;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .offer-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .secure-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 480px) { .secure-badges { gap: 20px; } }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--gray);
+    }
+
+    @media (min-width: 480px) { .badge { font-size: 0.78rem; } }
+
+    .badge span { font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080808;
+      border-top: 1px solid #1e1e1e;
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto 14px;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 480px) { .footer-links { gap: 24px; } }
+
+    .footer-links a {
+      font-size: 0.76rem;
+      color: #555;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ===== STICKY BAR ===== */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f0f0f;
+      border-top: 1px solid var(--gold-dark);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+
+    @media (min-width: 480px) { .sticky-bar { padding: 12px 24px; } }
+
+    .sticky-bar.visible { transform: translateY(0); }
+
+    .sticky-price { font-size: 0.78rem; color: var(--gray); line-height: 1.4; }
+    .sticky-price strong { display: block; font-size: 1rem; font-weight: 900; color: var(--gold); }
+
+    .sticky-bar .btn {
+      padding: 11px 18px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 480px) {
+      .sticky-bar .btn { padding: 13px 24px; font-size: 0.88rem; }
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="bar">
+  🔥 Oferta de lançamento — apenas R$27 por tempo limitado. Garanta agora antes que o preço suba.
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge">E-book digital · Entrega imediata</div>
+    <h1>
+      Descubra o <span class="gold">Código da Atração</span> —<br />
+      o método que faz ela pensar em você<br />
+      <span class="underline-gold">mesmo quando você está em silêncio.</span>
+    </h1>
+    <p class="hero-social-proof">
+      Mais de 3.800 homens já aplicaram esse método — sem papo de pegador, sem mentira, sem jogo sujo.
+    </p>
+    <p class="hero-sub">
+      Chega de ficar relendo a última mensagem dela ou esperando ela dar sinal. Aprenda, de uma vez por todas, como despertar o interesse de qualquer mulher de forma natural, sem precisar implorar atenção nem jogar fora sua dignidade.
+    </p>
+    <div class="hero-cta-wrap">
+      <a class="btn btn-lg btn-pulse" href="#oferta">
+        Quero o Código da Atração agora →
+      </a>
+      <p class="hero-note">🔒 Compra segura · Acesso imediato · Garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIN SECTION ===== -->
+<section id="dor">
+  <div class="container">
+    <p class="section-label">Você se identifica com alguma dessas situações?</p>
+    <h2 class="section-title">
+      Se você já viveu isso, <span class="gold">você não está sozinho</span>
+      <div class="divider"></div>
+    </h2>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-icon">📵</div>
+        <h3>Ela sumiu do nada</h3>
+        <p>Estava tudo bem, as conversas fluíam, e de repente ela parou de responder. Você fica relendo as mensagens tentando entender o que aconteceu de errado.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">😶</div>
+        <h3>Te colocaram na friendzone</h3>
+        <p>Você é o cara gente boa, o confidente, o "melhor amigo". Mas quando o assunto é relação, ela só enxerga você como colega — e isso doi mais do que qualquer rejeição direta.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">💔</div>
+        <h3>A ex está inacessível</h3>
+        <p>Você sente que ainda tem algo forte ali, mas ela está fria, distante e parece ter seguido em frente — enquanto você ainda não consegue parar de pensar nela.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">🪞</div>
+        <h3>Você não sabe o que faz de errado</h3>
+        <p>Você é educado, prestativo, faz tudo certo — mas mesmo assim alguma coisa empurra as mulheres pra longe. É como se faltasse um ingrediente que ninguém nunca te ensinou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERT ===== -->
+<section id="especialista">
+  <div class="container">
+    <div class="expert-wrap">
+      <div class="expert-photo"><img src="especialista.png" alt="Bruno Ribeiro" style="width:100%;height:100%;object-fit:cover;" /></div>
+      <div class="expert-text reveal">
+        <p class="section-label">Quem vai te guiar nessa jornada</p>
+        <h2>Bruno Ribeiro</h2>
+        <p>
+          Sou coach de relacionamentos com mais de 8 anos ajudando homens a entenderem os padrões invisíveis que governam a atração. Passei anos estudando comportamento humano, psicologia social e comunicação não-verbal — não pra virar manipulador, mas pra entender o que realmente move as pessoas.
+        </p>
+        <p>
+          Já trabalhei com mais de 3.000 homens — de jovens de 20 anos até executivos de 50 — que chegaram até mim perdidos em relacionamentos e saíram com uma clareza que mudou suas vidas. O <strong class="gold">Código da Atração</strong> é a destilação de tudo que funcionou de verdade.
+        </p>
+        <div class="expert-stats">
+          <div class="stat-item">
+            <span class="stat-num">3.800+</span>
+            <span class="stat-label">Homens atendidos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">8</span>
+            <span class="stat-label">Anos de experiência</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">97%</span>
+            <span class="stat-label">Aprovação</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROTOCOLO ATRAI ===== -->
+<section id="protocolo">
+  <div class="container">
+    <p class="section-label">O mecanismo por trás dos resultados</p>
+    <h2 class="section-title">
+      O Protocolo <span class="gold">A.T.R.A.I.</span> — os 5 movimentos que ativam a atração de forma natural e duradoura
+      <div class="divider"></div>
+    </h2>
+    <p class="protocolo-subtitle">
+      Não é técnica de sedução. É psicologia aplicada ao comportamento masculino — desenvolvida por Bruno Ribeiro ao longo de 8 anos atendendo homens reais.
+    </p>
+    <div class="atrai-grid">
+
+      <div class="atrai-card reveal">
+        <div class="atrai-letter">A</div>
+        <div class="atrai-content">
+          <h3>Ancoragem de Valor</h3>
+          <p>Antes de qualquer palavra, ela já precisa sentir que você é diferente. Aqui você aprende os sinais não-verbais que comunicam segurança e valor antes mesmo de você abrir a boca.</p>
+        </div>
+      </div>
+
+      <div class="atrai-card reveal">
+        <div class="atrai-letter">T</div>
+        <div class="atrai-content">
+          <h3>Tensão Intencional</h3>
+          <p>O erro que 90% dos homens comete é ser previsível demais. Você vai aprender a criar uma tensão sutil — sem ser grosso — que faz ela pensar em você quando você não está por perto.</p>
+        </div>
+      </div>
+
+      <div class="atrai-card reveal">
+        <div class="atrai-letter">R</div>
+        <div class="atrai-content">
+          <h3>Reativação do Interesse</h3>
+          <p>Para quem quer reconquistar: o protocolo exato de reaproximação que reabre a porta sem parecer desesperado. Quando usar, o que dizer e — mais importante — quando ficar em silêncio.</p>
+        </div>
+      </div>
+
+      <div class="atrai-card reveal">
+        <div class="atrai-letter">A</div>
+        <div class="atrai-content">
+          <h3>Arte da Conversa que Prende</h3>
+          <p>O script mental que transforma papos comuns em conversas que ela vai querer continuar horas depois. Não é roteiro decorado — é uma forma diferente de pensar antes de responder.</p>
+        </div>
+      </div>
+
+      <div class="atrai-card reveal">
+        <div class="atrai-letter">I</div>
+        <div class="atrai-content">
+          <h3>Identidade do Homem de Alto Valor</h3>
+          <p>Todas as técnicas do mundo falham sem essa base. Aqui você entende a mudança interna que precede qualquer resultado real — e como construir isso de forma prática, sem filosofia vaga.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BONUS ===== -->
+<section id="bonus">
+  <div class="container">
+    <p class="section-label">Incluso na sua compra — sem custo adicional</p>
+    <h2 class="section-title">
+      🎁 Bônus exclusivos que você recebe hoje
+      <div class="divider"></div>
+    </h2>
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <p class="bonus-num">Bônus #1</p>
+        <h3>Guia de Mensagens que Abrem Portas</h3>
+        <p>
+          Mais de 40 modelos de mensagens prontos e comentados para cada situação: primeiro contato, retomada de conversa, pós-encontro, quando ela sumir e quando você quer dar o próximo passo. Adapte ao seu estilo e use com segurança.
+        </p>
+        <p class="bonus-value">Valor individual: <span>R$47</span></p>
+      </div>
+      <div class="bonus-card reveal">
+        <p class="bonus-num">Bônus #2</p>
+        <h3>Checklist da Atração em 30 Dias</h3>
+        <p>
+          Um plano prático, dia a dia, com ações concretas para você aplicar os princípios do e-book imediatamente. Em 30 dias você vai sentir — e ela vai perceber — que você é um homem diferente.
+        </p>
+        <p class="bonus-value">Valor individual: <span>R$37</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="depoimentos">
+  <div class="container">
+    <p class="section-label">Resultados reais de quem aplicou</p>
+    <h2 class="section-title">
+      ⭐ O que dizem os alunos
+      <div class="divider"></div>
+    </h2>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <p class="testimonial-text">
+          "Fiquei dois meses tentando reconquistar minha ex do jeito errado — pedindo desculpa, mandando mensagem toda hora. Li o e-book em uma tarde e mudei completamente minha abordagem. Em três semanas ela me chamou pra conversar. Hoje estamos juntos de novo. Funciona de verdade."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-photo"><img src="dp01.png" alt="Marcos A." style="width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center top;" /></div>
+          <div>
+            <div class="author-name">Marcos A., 29 anos</div>
+            <div class="author-meta">São Paulo, SP</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">
+          "Eu era o cara que ficava na friendzone em todo relacionamento. Sem exagerar: toda mulher que eu gostava me via como amigo. O capítulo sobre polaridade abriu minha cabeça. Hoje tenho clareza do que estava fazendo de errado e minha vida social mudou completamente."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-photo"><img src="dp02.png" alt="Felipe T." style="width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center top;" /></div>
+          <div>
+            <div class="author-name">Felipe T., 24 anos</div>
+            <div class="author-meta">Curitiba, PR</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p class="testimonial-text">
+          "Sou divorciado, 41 anos, e estava completamente perdido no mundo atual das paqueras. O Bruno explica tudo com uma linguagem direta, sem enrolação. O guia de mensagens valeu sozinho o preço do e-book. Recomendo para qualquer homem, independente da idade."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-photo"><img src="dp03.png" alt="Ricardo N." style="width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center top;" /></div>
+          <div>
+            <div class="author-name">Ricardo N., 41 anos</div>
+            <div class="author-meta">Belo Horizonte, MG</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUARANTEE ===== -->
+<section id="garantia">
+  <div class="container">
+    <div class="guarantee-box reveal">
+      <div class="guarantee-icon">🛡️</div>
+      <div class="guarantee-text">
+        <h2>Garantia incondicional de <span class="gold">7 dias</span></h2>
+        <p>
+          Acredito tanto no conteúdo do Código da Atração que ofereço uma garantia simples e sem burocracia: se em até <strong>7 dias após a compra</strong> você achar que o material não vale o investimento, basta me enviar um e-mail e eu devolvo 100% do seu dinheiro. Sem questionamentos, sem enrolação.
+        </p>
+        <p style="margin-top:12px;">
+          Você não tem nada a perder. O risco é todo meu.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="oferta">
+  <div class="container">
+    <p class="section-label" style="margin-bottom:28px;">Última chance antes do preço aumentar</p>
+    <div class="offer-box reveal">
+      <p class="offer-book-title">Código da Atração</p>
+      <p class="offer-includes">
+        E-book completo + <span>Guia de Mensagens</span> + <span>Checklist 30 Dias</span><br />
+        Acesso imediato após a compra
+      </p>
+
+      <p class="price-old">De R$97,00</p>
+      <p class="price-label">Por apenas</p>
+      <p class="price-new"><sup>R$</sup>27</p>
+      <p class="price-sub">Pagamento único · Sem mensalidade</p>
+
+      <div class="offer-cta-wrap">
+        <a class="btn btn-lg btn-pulse" href="https://pay.kiwify.com.br/JedcTrs" target="_blank" onclick="fbq('track', 'InitiateCheckout')">
+          Sim! Quero acesso agora por R$27 →
+        </a>
+        <p style="font-size:0.78rem; color: var(--gray);">🔒 Pagamento 100% seguro e criptografado</p>
+      </div>
+
+      <div class="secure-badges">
+        <div class="badge"><span>🔒</span> Compra segura</div>
+        <div class="badge"><span>⚡</span> Acesso imediato</div>
+        <div class="badge"><span>🛡️</span> Garantia 7 dias</div>
+        <div class="badge"><span>📱</span> Qualquer dispositivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p class="footer-logo">Código da Atração</p>
+    <p>
+      © 2024 Bruno Ribeiro · Todos os direitos reservados.<br />
+      Este é um produto digital. Após a confirmação do pagamento, o acesso é liberado imediatamente por e-mail. Os resultados apresentados nos depoimentos são individuais e não constituem garantia de resultados idênticos.
+    </p>
+    <div class="footer-links">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Reembolso</a>
+      <a href="#">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY BAR ===== -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-price">
+    Oferta de lançamento<br />
+    <strong>R$27 — Acesso imediato</strong>
+  </div>
+  <a class="btn" href="https://pay.kiwify.com.br/JedcTrs" target="_blank" onclick="fbq('track', 'InitiateCheckout')">Garantir agora →</a>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Scroll reveal — stagger delay resets per batch
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    let delay = 0;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        delay += 80;
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Sticky bar — appears after hero scrolls out, hides at footer
+  const heroEl   = document.getElementById('hero');
+  const stickyEl = document.getElementById('stickyBar');
+  const footerEl = document.querySelector('footer');
+
+  const heroObs = new IntersectionObserver(([e]) => {
+    stickyEl.classList.toggle('visible', !e.isIntersecting);
+  }, { threshold: 0 });
+
+  const footerObs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) stickyEl.classList.remove('visible');
+  }, { threshold: 0 });
+
+  heroObs.observe(heroEl);
+  footerObs.observe(footerEl);
+
+  // Facebook Pixel — ViewContent quando a seção de oferta entra na tela
+  const ofertaEl = document.getElementById('oferta');
+  const viewContentObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        fbq('track', 'ViewContent');
+        viewContentObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  viewContentObs.observe(ofertaEl);
+</script>
+</body>
+</html>
